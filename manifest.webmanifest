@@ -1,0 +1,11 @@
+{
+  "name": "Lia’s Magic Forest Rescue",
+  "short_name": "Forest Rescue",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d2549",
+  "theme_color": "#0d2549"
+}
