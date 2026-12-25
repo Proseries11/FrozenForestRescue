@@ -146,12 +146,37 @@ main:has(#menu:not([hidden])) header { visibility:hidden }
 #play:active { transform:translate(-50%,3px) }
 #play:focus-visible { outline:3px solid white }
 #play:hover { background:#fff7de }
-#menu.home section { width:min(44vw,105dvh,620px); aspect-ratio:1.14 }
-#menu.home h1 { top:15%; font-size:9cqw; line-height:1.08; padding:0 10% }
-#menu.home #rules { top:40%; font-size:4.3cqw }
-#menu.home #results { top:57%; font-size:4.4cqw }
+#menu.home section { aspect-ratio:1.04; width:min(44vw,98dvh,620px) }
+#menu.home h1 { top:14%; font-size:9cqw; line-height:1.08; padding:0 10% }
+#menu.home #rules { top:36%; font-size:4.3cqw }
+#menu.home #results { top:50%; font-size:4.4cqw }
 #menu.home #results b { display:inline; margin-left:.25em; font-size:5.5cqw }
-#menu.home #play { top:69%; font-size:6cqw; padding:2.7cqw 6cqw }
+#menu.home #play { top:60%; font-size:6cqw; padding:1.7cqw 6cqw; }
+#extended {
+  position:absolute;
+  top:75%;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:72%;
+  min-height:44px;
+  padding:1.6cqw 1cqw;
+  color:#fff6db;
+  background:#173b69;
+  border:1px solid #f6d58d;
+  border-radius:5px;
+  text-decoration:none;
+  font:bold 4.1cqw/1.2 Georgia,serif;
+  box-shadow:0 3px 0 #08152e;
+}
+#extended:hover, #extended:focus-visible { background:#28598b; }
+#menu:not(.home) #extended { display:none }
+@container (max-width:340px) {
+  #menu.home #play { top:59% }
+  #extended { top:77%; width:78%; }
+}
 @media (max-aspect-ratio:1/1) {
   #menu.home { background-position:76% center; align-items:end; justify-items:center; padding:2vh 0 max(2vh,env(safe-area-inset-bottom)) }
 }
@@ -168,7 +193,8 @@ main:has(#menu:not([hidden])) header { visibility:hidden }
 @media (max-height:450px) {
   #portrait { height:59dvh }
   #menu.home #rules { font-size:4.6cqw }
-  #menu.home #play { top:67% }
+  #menu.home #play { top:58% }
+  #extended { top:74% }
 
 }
 @media (max-aspect-ratio:1/1) {
@@ -218,6 +244,7 @@ main:has(#menu:not([hidden])) header { visibility:hidden }
       <div>Best score <b id="best">0</b></div>
     </div>
     <button id="play">Play</button>
+    <a id="extended" href="https://proseries11.github.io/FrozenForestAdventure/">Play Lia’s Extended Adventure!</a>
   </section>
 </div>
 </main>
@@ -625,7 +652,7 @@ window.addEventListener('resize', () => {
 })
 window.addEventListener('keydown',event => {
   if (event.key === 'Tab' && !get('menu').hidden) return
-  if (event.target.tagName === 'BUTTON' && ['Enter',' '].includes(event.key)) return
+  if (event.target.closest('button,a') && ['Enter',' '].includes(event.key)) return
   event.preventDefault()
   if (event.repeat) return
   if (state === 'ready' || state === 'paused' || state === 'over' || state === 'complete') play()
